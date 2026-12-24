@@ -1,0 +1,30 @@
+PayShield demo — scoring 5000 synthetic transactions (seed 42)
+
+2026-12-02 07:18  user_025  $  271.24  restaurant       score= 30  REVIEW  AMOUNT_ANOMALY_EXTREME(+30)
+2026-12-02 19:24  user_043  $  173.40  transport        score= 30  REVIEW  AMOUNT_ANOMALY_EXTREME(+30)
+2026-12-03 06:48  user_073  $  244.60  transport        score= 35  REVIEW  AMOUNT_ANOMALY_EXTREME(+30), NEW_MERCHANT(+5)
+2026-12-03 09:39  user_085  $  474.31  entertainment    score= 30  REVIEW  AMOUNT_ANOMALY_EXTREME(+30)
+2026-12-03 10:44  user_007  $  171.70  electronics      score= 37  REVIEW  NEW_DEVICE(+15), AMOUNT_ANOMALY_ELEVATED(+10), MEDIUM_RISK_MERCHANT_CATEGORY(+7), NEW_MERCHANT(+5)
+2026-12-03 10:45  user_007  $  134.93  electronics      score= 37  REVIEW  NEW_DEVICE(+15), AMOUNT_ANOMALY_ELEVATED(+10), MEDIUM_RISK_MERCHANT_CATEGORY(+7), NEW_MERCHANT(+5)
+2026-12-03 10:47  user_007  $  138.76  electronics      score= 47  REVIEW  NEW_DEVICE(+15), AMOUNT_ANOMALY_ELEVATED(+10), VELOCITY_ELEVATED_10M(+10), MEDIUM_RISK_MERCHANT_CATEGORY(+7), NEW_MERCHANT(+5)
+2026-12-03 10:49  user_007  $  118.16  electronics      score= 47  REVIEW  NEW_DEVICE(+15), AMOUNT_ANOMALY_ELEVATED(+10), VELOCITY_ELEVATED_10M(+10), MEDIUM_RISK_MERCHANT_CATEGORY(+7), NEW_MERCHANT(+5)
+2026-12-03 10:49  user_007  $  133.27  electronics      score= 62  REVIEW  VELOCITY_BURST_10M(+25), NEW_DEVICE(+15), AMOUNT_ANOMALY_ELEVATED(+10), MEDIUM_RISK_MERCHANT_CATEGORY(+7), NEW_MERCHANT(+5)
+2026-12-03 10:49  user_007  $  159.13  electronics      score= 72  BLOCK   VELOCITY_BURST_10M(+25), NEW_DEVICE(+15), AMOUNT_ANOMALY_ELEVATED(+10), VELOCITY_ELEVATED_60M(+10), MEDIUM_RISK_MERCHANT_CATEGORY(+7), NEW_MERCHANT(+5)
+2026-12-03 10:50  user_007  $  173.57  electronics      score= 87  BLOCK   VELOCITY_BURST_10M(+40), NEW_DEVICE(+15), AMOUNT_ANOMALY_ELEVATED(+10), VELOCITY_ELEVATED_60M(+10), MEDIUM_RISK_MERCHANT_CATEGORY(+7), NEW_MERCHANT(+5)
+2026-12-03 10:50  user_007  $  136.13  electronics      score= 87  BLOCK   VELOCITY_BURST_10M(+40), NEW_DEVICE(+15), AMOUNT_ANOMALY_ELEVATED(+10), VELOCITY_ELEVATED_60M(+10), MEDIUM_RISK_MERCHANT_CATEGORY(+7), NEW_MERCHANT(+5)
+
+Transactions scored : 5000 (300 fraud / 4700 legitimate)
+Decision split      : approve=4659  review=162  block=179
+Flagged (review+)   : precision=0.8592  recall=0.9767  F1=0.9142  FPR=0.0102
+Blocked only        : precision=1.0000  recall=0.5967  F1=0.7474  FPR=0.0000
+Pattern detection (flagged rate):
+  amount_anomaly          48/48  flagged, 9 blocked
+  card_testing            52/55  flagged, 29 blocked
+  impossible_travel       48/48  flagged, 48 blocked
+  new_device_cashout      49/49  flagged, 36 blocked
+  off_hours_takeover      49/49  flagged, 36 blocked
+  velocity_burst          47/51  flagged, 21 blocked
+Latency             : mean=0.0597 ms  p95=0.0816 ms  max=0.1469 ms
+Throughput          : 16,697.0 transactions/sec
+
+Full evaluation JSON written to sample_evaluation.json
